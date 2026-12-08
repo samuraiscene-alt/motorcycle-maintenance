@@ -1,6 +1,6 @@
 {
-  "version": "2.9.177",
-  "cache": "motorcycle-maintenance-v2.9.177",
+  "version": "2.9.178",
+  "cache": "motorcycle-maintenance-v2.9.178",
   "released": "2026-12-08",
-  "note": "추가 부품 미리보기 25% 가림막 제거, 과대 확대 수정, 클러치 슈 이미지 내 이중 프레임 표시 개선; 카드 및 정비 데이터 유지"
+  "note": "추가부품 25% 이미지 가림막 제거 및 전체 확대 수정, 클러치 슈 전용 프레임 제거 SVG 연결, 기존 정비 데이터 유지"
 }
