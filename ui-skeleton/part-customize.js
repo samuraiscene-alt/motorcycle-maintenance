@@ -57,7 +57,7 @@ const catalogIcons={
 'slide-piece':{file:'slides.webp'},
 'oil-strainer':{local:'oil-strainer'},'valve-clearance':{local:'valve-clearance'},
 'engine-gasket':{local:'engine-gasket'},'intake':{local:'intake'},
-'clutch-shoe':{file:'clutch.webp'},'clutch-bell':{local:'clutch-bell'},
+'clutch-shoe':{local:'clutch-shoe'},'clutch-bell':{local:'clutch-bell'},
 'drive-pulley':{local:'drive-pulley'},'drive-bearing':{local:'drive-bearing'},
 'brake-disc':{file:'disc.webp'},'brake-caliper':{local:'brake-caliper'},
 'brake-hose':{local:'brake-hose'},'wheel-bearing':{local:'wheel-bearing'},
