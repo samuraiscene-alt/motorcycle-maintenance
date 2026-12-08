@@ -195,14 +195,6 @@ body.part-add-open{overflow:hidden}
 /* Imported atlas SVGs already crop the source. Do not mask 25% of each icon. */
 .stock-picture:has(>img.stock-part-center){background:#f7f7f7}
 .stock-picture img.stock-part-center{clip-path:none}
-/* Hide the bevel printed inside the clutch-shoe image without altering its card. */
-.stock-part[data-part-id="clutch-shoe"] .stock-picture{background:#f7f7f7}
-.stock-part[data-part-id="clutch-shoe"] .stock-picture img.stock-part-photo{
- width:116%;height:116%;max-width:none;max-height:none;
- mix-blend-mode:normal;filter:none;
- -webkit-mask-image:radial-gradient(ellipse 48% 47% at center,#000 66%,transparent 97%);
- mask-image:radial-gradient(ellipse 48% 47% at center,#000 66%,transparent 97%);
-}
 /* v2.9.13: text-only layout repair for service cards; retain existing artwork/buttons. */
 .part:not(.part-add-card) .part-body{min-width:0;gap:7px;padding:5px 0}
 .part:not(.part-add-card) .part-line{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4px;min-width:0;white-space:normal}
