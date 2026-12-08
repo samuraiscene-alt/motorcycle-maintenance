@@ -164,6 +164,12 @@ assert.match(htmlSource,/\.stock-picture img\.stock-part-photo\{[^}]*width:100%;
  'Stock part images should fit rather than zoom beyond the thumbnail');
 assert.match(htmlSource,/\.stock-picture img\.stock-part-center\{[^}]*object-fit:contain/,
  'Atlas-backed spare-part images must be fully contained');
-assert.match(htmlSource,/data-part-id="clutch-shoe"\] \.stock-picture img\.stock-part-photo\{/,
- 'Clutch-shoe photo needs a dedicated treatment for its embedded bevel');
+const stockPartSource=fs.readFileSync(path.join(root,'ui-skeleton/part-customize.js'),'utf8');
+assert.ok(stockPartSource.includes("'clutch-shoe':{local:'clutch-shoe'}"),
+ 'Clutch shoe must use a dedicated cropped asset, not the framed clutch.webp');
+const clutchAsset=fs.readFileSync(path.join(root,'ui-skeleton/part-icons/clutch-shoe.svg'),'utf8');
+assert.ok(clutchAsset.includes('x="-9" y="-9" width="118" height="118"'),
+ 'Clutch shoe original photo frame must be cropped out');
+assert.ok(!htmlSource.includes('Hide the bevel printed inside the clutch-shoe image'),
+ 'Old clutch shoe masking workaround must be removed');
 console.log('PASS: ' + pairs.length + ' models, ' + keys.length + ' exact-year official profiles for ' + modelSet.size + ' models; regional isolation verified');
