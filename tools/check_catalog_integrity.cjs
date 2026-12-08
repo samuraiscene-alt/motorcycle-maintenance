@@ -157,4 +157,13 @@ assert.match(htmlSource,/#record-date::-webkit-date-and-time-value\{[^}]*min-wid
  'iOS Safari date internal width must be constrained');
 assert.match(htmlSource,/#record-date::-webkit-datetime-edit\{[^}]*max-width:100%/,
  'iOS Safari date editor must fit inside record form');
+// Extra-parts previews: verify the atlas icon is never obscured by quarter-width masks.
+assert.ok(!htmlSource.includes('width:25%;background:#f7f7f7;z-index:2'),
+ 'Legacy atlas side masks remove half the spare-part image');
+assert.match(htmlSource,/\.stock-picture img\.stock-part-photo\{[^}]*width:100%;height:100%/,
+ 'Stock part images should fit rather than zoom beyond the thumbnail');
+assert.match(htmlSource,/\.stock-picture img\.stock-part-center\{[^}]*object-fit:contain/,
+ 'Atlas-backed spare-part images must be fully contained');
+assert.match(htmlSource,/data-part-id="clutch-shoe"\] \.stock-picture img\.stock-part-photo\{/,
+ 'Clutch-shoe photo needs a dedicated treatment for its embedded bevel');
 console.log('PASS: ' + pairs.length + ' models, ' + keys.length + ' exact-year official profiles for ' + modelSet.size + ' models; regional isolation verified');
