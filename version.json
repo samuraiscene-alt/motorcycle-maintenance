@@ -1,6 +1,6 @@
 {
-  "version": "2.9.176",
-  "cache": "motorcycle-maintenance-v2.9.176",
-  "released": "2026-11-10",
-  "note": "아이폰 Safari 날짜 입력칸 WebKit 고유 폭/여백 버그 대응: 기본 appearance 해제, 날짜 내부 컨트롤 너비 보정, 정비기록 보존"
+  "version": "2.9.177",
+  "cache": "motorcycle-maintenance-v2.9.177",
+  "released": "2026-12-08",
+  "note": "추가 부품 미리보기 25% 가림막 제거, 과대 확대 수정, 클러치 슈 이미지 내 이중 프레임 표시 개선; 카드 및 정비 데이터 유지"
 }
