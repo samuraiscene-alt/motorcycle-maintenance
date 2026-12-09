@@ -12,7 +12,7 @@
 .rows{padding:0 15px;display:flex;flex-direction:column;gap:10px}
 .part{min-height:86px;display:grid;grid-template-columns:82px minmax(0,1fr) 48px;align-items:center;gap:11px;background:linear-gradient(180deg,#c2ceda,#354655 6%,#1b2935 16%,#111922 65%,#475768 94%,#bbc6d0);border:1px solid #9dabbd;border-radius:15px;box-shadow:inset 0 2px 2px #eaf7ff88,0 3px 6px #000c;color:#fff;padding:6px 9px}
 .part-img{height:68px;position:relative;isolation:isolate;border:1px solid #8193a7;border-radius:9px;background:#f2f0ef;box-shadow:inset 0 1px #ffffffbd,inset 0 -2px 3px #24313d66;overflow:hidden}
-.part-img img{position:absolute;display:block;width:112%;height:112%;max-width:none;max-height:none;left:50%;top:50%;transform:translate(-50%,-50%);object-fit:contain;object-position:center;mix-blend-mode:multiply;filter:brightness(1.08) contrast(1.04);pointer-events:none}
+.part-img img{position:absolute;display:block;width:100%;height:100%;max-width:100%;max-height:100%;left:50%;top:50%;transform:translate(-50%,-50%);object-fit:contain;object-position:center;mix-blend-mode:multiply;filter:brightness(1.08) contrast(1.04);pointer-events:none}
 .part-body{min-width:0;display:flex;flex-direction:column;gap:12px}
 .part-line{display:flex;justify-content:space-between;align-items:baseline;gap:6px;min-width:0;white-space:nowrap}
 .part-line strong{font-size:13px;font-weight:850;letter-spacing:-.5px;color:#f2f6fa;overflow:hidden;text-overflow:ellipsis}
@@ -187,14 +187,9 @@ body.part-add-open{overflow:hidden}
 /* High-detail part illustration replacement: backgrounds and card geometry remain fixed */
 .stock-picture{isolation:isolate}
 .stock-picture img.stock-part-photo{position:absolute;inset:auto;left:50%;top:50%;display:block;width:100%;height:100%;max-width:100%;max-height:100%;transform:translate(-50%,-50%);object-fit:contain;object-position:center;mix-blend-mode:multiply;filter:brightness(1.08) contrast(1.04);pointer-events:none}
-.stock-atlas-picture{display:block;width:100%;height:100%;border-radius:7px;background-repeat:no-repeat;background-color:#f9f9f9;pointer-events:none}
-.stock-atlas-picture.atlas-3{background-size:300% 300%}
-.stock-atlas-picture.atlas-2{background-size:200% 200%}
-/* Individually framed part icons: fully contained and centered in each existing square. */
+/* Fit each transparent part illustration inside the existing thumbnail. */
 .stock-picture img.stock-part-center{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:100%;left:0;top:0;transform:none;object-fit:contain;object-position:50% 50%;mix-blend-mode:normal;filter:none;pointer-events:none}
-/* Imported atlas SVGs already crop the source. Do not mask 25% of each icon. */
 .stock-picture:has(>img.stock-part-center){background:#f7f7f7}
-.stock-picture img.stock-part-center{clip-path:none}
 /* v2.9.13: text-only layout repair for service cards; retain existing artwork/buttons. */
 .part:not(.part-add-card) .part-body{min-width:0;gap:7px;padding:5px 0}
 .part:not(.part-add-card) .part-line{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4px;min-width:0;white-space:normal}
@@ -417,7 +412,7 @@ body.centered-bike-layer .showroom-slide>.ground-shadow{display:none!important}
 <article class="part"><div class="part-img"><img src="../assets/coolant.webp" alt="냉각수"></div><div class="part-body"><div class="part-line"><strong>냉각수</strong><span>12,300 / 20,000km</span></div><div class="gauge"><div class="gauge-fill blue" style="width:62%"></div></div></div><div class="service blue" aria-label="냉각수 정비 버튼 디자인"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 7.2a5.3 5.3 0 0 1-7 6.8l-7.3 7.3-3.5-3.5 7.3-7.3a5.3 5.3 0 0 1 6.8-7l-3.3 3.3 3.7 3.7z"/></svg></div></article>
 <article class="part"><div class="part-img"><img src="../assets/air-filter.webp" alt="에어필터"></div><div class="part-body"><div class="part-line"><strong>에어필터</strong><span>9,100 / 12,000km</span></div><div class="gauge"><div class="gauge-fill amber" style="width:76%"></div></div></div><div class="service amber" aria-label="에어필터 정비 버튼 디자인"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 7.2a5.3 5.3 0 0 1-7 6.8l-7.3 7.3-3.5-3.5 7.3-7.3a5.3 5.3 0 0 1 6.8-7l-3.3 3.3 3.7 3.7z"/></svg></div></article>
 </main><div class="note"><strong>오토바이 정비 · 차량별 정비기록 시제품</strong> | 오토바이별 독립 저장</div></div><script src="./vehicle-catalog.js?v=nearby-year-171" defer></script><script src="./vehicle-data.js?v=garage-swipe-174" defer></script>
-<script src="./part-customize.js?v=icon-fit-178" defer></script><script src="./priority-parts.js?v=priority-13-2" defer></script><script src="./priority-images.js?v=studio-icons-4" defer></script><script src="./part-swipe-edit.js?v=preview-height-20" defer></script><script src="./backup-restore.js?v=backup-check-105" defer></script><script src="./wear-library.js?v=shared-materials-1" defer></script><script src="./i18n.js?v=locale-scaffold-1" defer></script><script src="./vehicle-management.js?v=parts-audit-164" defer></script><script src="./version-check.js?v=update-feedback-178" defer></script><script src="./bike-aging.js?v=parts-safe-2" defer></script><div id="registration-mask" class="registration-mask" role="dialog" aria-modal="true" aria-labelledby="registration-title" hidden>
+<script src="./part-customize.js?v=individual-png-179" defer></script><script src="./priority-parts.js?v=tire-png-179" defer></script><script src="./priority-images.js?v=drive-chain-179" defer></script><script src="./part-swipe-edit.js?v=preview-height-20" defer></script><script src="./backup-restore.js?v=backup-check-105" defer></script><script src="./wear-library.js?v=shared-materials-1" defer></script><script src="./i18n.js?v=locale-scaffold-1" defer></script><script src="./vehicle-management.js?v=parts-audit-164" defer></script><script src="./version-check.js?v=update-feedback-179" defer></script><script src="./bike-aging.js?v=parts-safe-2" defer></script><div id="registration-mask" class="registration-mask" role="dialog" aria-modal="true" aria-labelledby="registration-title" hidden>
  <form id="registration-form" class="registration-panel" autocomplete="off">
   <div class="registration-heading"><div><strong id="registration-title">오토바이 등록</strong><p id="registration-model">등록된 차량</p></div><button type="button" id="registration-close" aria-label="닫기">×</button></div>
   

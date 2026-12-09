@@ -1,6 +1,6 @@
 {
-  "version": "2.9.178",
-  "cache": "motorcycle-maintenance-v2.9.178",
-  "released": "2026-12-08",
-  "note": "추가부품 25% 이미지 가림막 제거 및 전체 확대 수정, 클러치 슈 전용 프레임 제거 SVG 연결, 기존 정비 데이터 유지"
+  "version": "2.9.179",
+  "cache": "motorcycle-maintenance-v2.9.179",
+  "released": "2026-12-09",
+  "note": "정비부품 아이콘 26개를 개별 투명 PNG로 교체하고 기본 썸네일 잘림 방지"
 }

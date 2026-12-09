@@ -9,7 +9,7 @@ const artworks={oilFilter:img("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox
 function add(id,label,src,interval){
  const row=document.createElement('article');row.className='part stock-part';row.dataset.partId=id;row.dataset.interval=String(interval||0);
  const picture=document.createElement('div');picture.className='part-img stock-picture';
- const image=document.createElement('img');image.className='stock-part-photo';image.src=src;image.alt=label;
+ const image=document.createElement('img');image.className=src.endsWith('.png')?'stock-part-center':'stock-part-photo';image.src=src;image.alt=label;
  picture.appendChild(image);
  const body=document.createElement('div');body.className='part-body';
  const titleLine=document.createElement('div');titleLine.className='part-line';
@@ -25,10 +25,9 @@ function add(id,label,src,interval){
 const existing=()=>[...rows.querySelectorAll('.part:not(.part-add-card)')];
 const byId=id=>existing().find(el=>el.dataset.partId===id);
 function label(id,name){const row=byId(id);if(row)row.querySelector('.part-line strong').textContent=name}
-const tireSource=byId('tire')?.querySelector('.part-img img')?.getAttribute('src')||'../assets/tire.webp';
 add('oil-filter','오일필터',artworks.oilFilter,0);
-add('rear-tire','뒷타이어',tireSource,10000);
-add('front-tire','앞타이어',tireSource,10000);
+add('rear-tire','뒷타이어','./part-icons/rear-tire.png',10000);
+add('front-tire','앞타이어','./part-icons/front-tire.png',10000);
 add('drive-system-service','구동계(벨트,무브볼)',artworks.drive,0);
 add('chain-sprockets','체인 및 대소기어',artworks.chain,0);
 add('fuel-filter','연료필터',artworks.fuelFilter,0);
