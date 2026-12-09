@@ -157,23 +157,22 @@ assert.match(htmlSource,/#record-date::-webkit-date-and-time-value\{[^}]*min-wid
  'iOS Safari date internal width must be constrained');
 assert.match(htmlSource,/#record-date::-webkit-datetime-edit\{[^}]*max-width:100%/,
  'iOS Safari date editor must fit inside record form');
-// Part thumbnails use whole, transparent PNGs for the individual illustrations.
-assert.match(htmlSource,/\.part-img img\{[^}]*width:100%;height:100%/,
- 'Base part thumbnails must fit inside the card');
-assert.match(htmlSource,/\.stock-picture img\.stock-part-center\{[^}]*object-fit:contain/,
- 'Individual part illustrations must be fully contained');
+// The original frames contain tightly fitted, individual images for every default part.
+assert.match(htmlSource,/\.part-img img\.stock-part-center\{[^}]*inset:2px;[^}]*object-fit:contain/);
 const stockPartSource=fs.readFileSync(path.join(root,'ui-skeleton/part-customize.js'),'utf8');
-assert.match(stockPartSource,/part-icons\/.*\.png/);
-const individualIcons=[...stockPartSource.matchAll(/local:'([\w-]+)'/g)].map(match=>match[1]);
-for(const id of ['clutch-shoe','drive-belt','weights','gear-oil']){
- assert.ok(individualIcons.includes(id), id+' must use an individual PNG');
-}
 const priorityPartSource=fs.readFileSync(path.join(root,'ui-skeleton/priority-parts.js'),'utf8');
-for(const id of ['front-tire','rear-tire']){
- assert.ok(priorityPartSource.includes('./part-icons/'+id+'.png'), id+' must use an individual PNG');
- individualIcons.push(id);
-}
-for(const id of individualIcons){
+const aliases=Object.fromEntries([...stockPartSource.matchAll(/^ '([\w-]+)':'([\w-]+)'/gm)]
+ .map(([,id,asset])=>[id,asset]));
+const stockIds=[...stockPartSource.matchAll(/\{id:'([\w-]+)',name:/g)].map(match=>match[1]);
+const priorityIds=[...priorityPartSource.matchAll(/^add\('([\w-]+)'/gm)].map(match=>match[1]);
+const baseIcons=[...htmlSource.matchAll(/class="stock-part-center" src="\.\/part-icons\/([\w-]+)\.png\?v=\d+"/g)]
+ .map(match=>match[1]);
+assert.match(stockPartSource,/part-icons\/.*\.png/);
+assert.match(priorityPartSource,/part-icons\/.*\.png/);
+const icons=[...baseIcons,...priorityIds,...stockIds.map(id=>aliases[id]||id)];
+assert.equal(icons.length,40);
+assert.equal(new Set(icons).size,icons.length,'Each default part needs its own thumbnail');
+for(const id of icons){
  const asset=fs.readFileSync(path.join(root,'ui-skeleton/part-icons',id+'.png'));
  assert.equal(asset.subarray(0,8).toString('hex'),'89504e470d0a1a0a',id+' must be a PNG');
  assert.equal(asset[25],6,id+' must have a truecolor alpha channel');

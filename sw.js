@@ -1,4 +1,4 @@
-const CACHE='motorcycle-maintenance-v2.9.179';
+const CACHE='motorcycle-maintenance-v2.9.180';
 const ROOT=new URL('./',self.location.href);
 const SHELL=new URL('./ui-skeleton/index.html',ROOT).href;
 const PRECACHE=[
@@ -34,14 +34,13 @@ const PRECACHE=[
   new URL('./ui-skeleton/alternate-scooter.svg',ROOT).href,
   new URL('./ui-skeleton/vehicle-catalog.js?v=nearby-year-171',ROOT).href,
   new URL('./ui-skeleton/vehicle-data.js?v=garage-swipe-174',ROOT).href,
-  new URL('./ui-skeleton/part-customize.js?v=individual-png-179',ROOT).href,
-  new URL('./ui-skeleton/priority-parts.js?v=tire-png-179',ROOT).href,
-  new URL('./ui-skeleton/priority-images.js?v=drive-chain-179',ROOT).href,
+  new URL('./ui-skeleton/part-customize.js?v=part-art-180',ROOT).href,
+  new URL('./ui-skeleton/priority-parts.js?v=priority-art-180',ROOT).href,
   new URL('./ui-skeleton/part-swipe-edit.js?v=preview-height-20',ROOT).href,
   new URL('./ui-skeleton/backup-restore.js?v=backup-check-105',ROOT).href,
   new URL('./ui-skeleton/i18n.js?v=locale-scaffold-1',ROOT).href,
   new URL('./ui-skeleton/vehicle-management.js?v=parts-audit-164',ROOT).href,
-  new URL('./ui-skeleton/version-check.js?v=update-feedback-179',ROOT).href,
+  new URL('./ui-skeleton/version-check.js?v=update-feedback-180',ROOT).href,
   new URL('./ui-skeleton/wear-library.js?v=shared-materials-1',ROOT).href,
   new URL('./ui-skeleton/bike-aging.js?v=parts-safe-2',ROOT).href,
   new URL('./icon-bike-192.jpg',ROOT).href,

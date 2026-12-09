@@ -49,30 +49,15 @@ battery:'<rect x="5" y="12" width="32" height="24" rx="4" fill="#272e38" stroke=
 filter:'<rect x="6" y="11" width="31" height="24" rx="5" fill="#333740" stroke="#7d8b9a" stroke-width="3"/><path d="M11 15v16m5-16v16m5-16v16m5-16v16m5-16v16" stroke="#c87739" stroke-width="2.8"/>',
 brake:'<path d="M8 30Q2 13 19 9Q36 7 35 24Q32 38 17 35Z" fill="#434a52" stroke="#8b99a6" stroke-width="3"/><path d="M15 18h16v9H15Z" fill="#b1a093"/>',
 tool:'<path d="M29 7a11 11 0 0 0-14 13L5 30l7 7 11-10A11 11 0 0 0 35 13l-7 7-8-7Z" fill="#637586" stroke="#26394d" stroke-width="2"/>'};
-// Keep the existing single-part photos and use transparent PNGs for the new illustrations.
-const catalogIcons={
-'drive-belt':{local:'drive-belt'},'weights':{local:'weights'},
-'spark-plug':{file:'spark.webp'},'brake-fluid':{file:'brake-fluid.webp'},
-'gear-oil':{local:'gear-oil'},'battery':{file:'battery.webp'},
-'slide-piece':{file:'slides.webp'},
-'oil-strainer':{local:'oil-strainer'},'valve-clearance':{local:'valve-clearance'},
-'engine-gasket':{local:'engine-gasket'},'intake':{local:'intake'},
-'clutch-shoe':{local:'clutch-shoe'},'clutch-bell':{local:'clutch-bell'},
-'drive-pulley':{local:'drive-pulley'},'drive-bearing':{local:'drive-bearing'},
-'brake-disc':{file:'disc.webp'},'brake-caliper':{local:'brake-caliper'},
-'brake-hose':{local:'brake-hose'},'wheel-bearing':{local:'wheel-bearing'},
-'fork-oil':{local:'fork-oil'},'rear-shock':{local:'rear-shock'},
-'steering-bearing':{local:'steering-bearing'},
-'headlamp':{local:'headlamp'},'fuse':{local:'fuse'},
-'starter':{local:'starter'},'coolant-hose':{local:'coolant-hose'},
-'thermostat':{local:'thermostat'},'water-pump':{local:'water-pump'},
-'fuel-pump':{local:'fuel-pump'}};
+// Most filenames match the stable part IDs.
+const catalogIconNames={
+ 'spark-plug':'spark',
+ 'slide-piece':'slides',
+ 'brake-disc':'disc'
+};
 function partPicture(part){
- const asset=catalogIcons[part.id];
- if(!asset)return '<span class="stock-fallback">🔧</span>';
- if(asset.file)return '<img class="stock-part-photo" src="../assets/'+asset.file+'" alt="" loading="lazy">';
- if(asset.local)return '<img class="stock-part-center" src="./part-icons/'+asset.local+'.png" alt="" loading="lazy">';
- return '<span class="stock-fallback">🔧</span>';
+ const icon=catalogIconNames[part.id]||part.id;
+ return '<img class="stock-part-center" src="./part-icons/'+icon+'.png?v=180" alt="" loading="lazy">';
 }
 function stockRow(part){const row=document.createElement('article');row.className='part stock-part';row.dataset.partId=part.id;row.dataset.interval='0';row.innerHTML='<div class="part-img stock-picture">'+partPicture(part)+'</div><div class="part-body"><div class="part-line"><strong></strong><span>기록 없음</span></div><div class="gauge"><div class="gauge-fill blue" style="width:0%"></div></div></div><div class="service blue">'+ico+'</div>';row.querySelector('strong').textContent=part.name;return row}
 const standardRoot=document.createElement('div');standardRoot.className='stock-part-container';list.appendChild(standardRoot);

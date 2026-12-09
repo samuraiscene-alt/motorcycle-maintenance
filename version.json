@@ -1,6 +1,6 @@
 {
-  "version": "2.9.179",
-  "cache": "motorcycle-maintenance-v2.9.179",
+  "version": "2.9.180",
+  "cache": "motorcycle-maintenance-v2.9.180",
   "released": "2026-12-09",
-  "note": "정비부품 아이콘 26개를 개별 투명 PNG로 교체하고 기본 썸네일 잘림 방지"
+  "note": "기본 정비부품 아이콘 40개의 흰 칸 표시 크기 개선, 사용자 제공 이미지 3개 및 개별 3D 렌더링 적용"
 }
